@@ -1,0 +1,31 @@
+<!DOCTYPE html>                 <!-- 🔤 文档声明：告诉浏览器按新标准渲染，缺了样式全乱 -->
+<html>                          <!-- 整个页面的根 -->
+<head>                          <!-- 头部：给浏览器看的配置，用户看不见 -->
+  <meta charset="utf-8">        <!-- 🔤 编码声明：没有它中文变乱码 -->
+  <title>我的第一个页面</title>  <!-- 浏览器标签页上显示的字 -->
+</head>
+<body>
+  <h1 id="count">0</h1>
+  <button id="btn">点我 +1</button>
+  <button id="btn2">点我 -1</button>
+  <button id="btn3">归零</button>
+  <script>
+    // 🔤 script 必须放 body 底部：先让元素都出现，JS 才找得到它们
+    let n = 0;                                        // 🔤 let 声明变量：存点击次数
+    const h1 = document.querySelector("#count");      // 🔤 按 id 抓元素，存进常量 h1
+    const btn = document.querySelector("#btn");       // 同上抓按钮
+    const btn2 = document.querySelector('#btn2');
+    const btn3 = document.querySelector('#btn3');
+    btn3.addEventListener("click", function (){n = 0; show();});
+    function show(){
+        h1.textContent = n; 
+        if (n < 0) {h1.style.color = "red";}
+        else {h1.style.color = "black";}
+        btn.textContent = `点我 +1(已点${n}次)`;
+    }
+    btn.addEventListener("click", function () {n = n + 1;show();});
+    btn2.addEventListener("click", function () {n = n - 1;show();});
+    show();
+  </script>
+</body>
+</html>
