@@ -51,10 +51,12 @@ print("已存", len(rows), "行")
 | `a.get("title")` | 取 title 属性的值（完整书名） |
 | `a.find_parent("article")` | 从 a 往上爬，找包含它的 `<article>` |
 | `find("p", class_="price_color")` | 在书架范围内按 class 找价格标签（注意是 class_，带下划线，因为 class 是 Python 关键字） |
+| `.get_text()` 收尾 | ⚠️ find 找到的是**带壳的标签对象**，`.get_text()` 是剥壳器——不剥壳直接塞进 CSV，Excel 里会看到 `<p class="price_color">£51.77</p>` 这种带标签的东西。教训来自真实翻车：price 忘了 get_text，20 行价格全带壳 |
 | `open(..., "w", newline="", encoding="utf-8-sig")` | w=写模式覆盖旧文件；newline="" 防 CSV 空行；utf-8-sig 让 Excel 直接打开不乱码 |
-| `w.writerows(rows)` | 列表里每行各写一行 |
+| `w.writerow(一行)` | **没 s** = 写一行。表头用它：`w.writerow(["书名", "价格"])` |
+| `w.writerows(rows)` | **有 s** = 写多行，喂它一个"列表的列表"，它循环写。⚠️ 真实翻车二：把表头 `['书名','价格']` 喂给了 writerows，字符串被拆成单字，CSV 里出现 `书,名`、`价,格` 两行怪表头——**记法：单词结尾 s = many，吃一串；没 s = one，吃一个** |
 
-**验证**：终端打印 `已存 20 行`；双击 books.csv 用 Excel 打开看到两列表格。
+**验证**：终端打印 `已存 20 行`；双击 books.csv 用 Excel 打开——**验收标准是三样**：①表头是一格"书名"一格"价格"（不是"书,名"两行单字，出现单字 = writerows 喂错，往上翻教训二）②价格列是干净的 `£51.77`（不是 `<p class=...>` 包着的，带标签 = price 忘了 get_text，往上翻教训一）③一共 20 行数据。
 
 ## 14-2 · 思路
 
